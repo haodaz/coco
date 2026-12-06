@@ -13,7 +13,8 @@ export const newToken = () => randomBytes(12).toString("base64url");
 
 export type Opened = { ownerId: string; state: State; share: Share; pet: Pet };
 
-export async function openShare(token: string, kind: Share["kind"]): Promise<Opened | null> {
+export async function openShare(token: string, kind: Share["kind"] | Share["kind"][]): Promise<Opened | null> {
+  const kinds = Array.isArray(kind) ? kind : [kind];
   if (!/^[\w-]{12,40}$/.test(token)) return null;
   let ownerId = "local";
   if (HOSTED) {
@@ -22,7 +23,7 @@ export async function openShare(token: string, kind: Share["kind"]): Promise<Ope
     ownerId = data.user_id;
   }
   const state = await runAs(ownerId, load);
-  const share = state.shares?.find((s) => s.token === token && s.kind === kind && !s.revokedAt);
+  const share = state.shares?.find((s) => s.token === token && kinds.includes(s.kind) && !s.revokedAt);
   const pet = share && state.pets.find((p) => p.id === share.petId);
   return share && pet ? { ownerId, state, share, pet } : null;
 }

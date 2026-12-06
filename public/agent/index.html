@@ -1,0 +1,36 @@
+<!doctype html>
+<!-- A cocoverse pet twin as an open agentic website. Opened from a shared link: /a/<token>/chat -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ask a pet · cocoverse</title>
+    <link rel="icon" href="/icon.svg">
+    <link rel="stylesheet" href="assistant.css">
+    <link rel="stylesheet" href="twin.css">
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header class="twin-head">
+      <a class="twin-brand" href="https://www.cocoverse.app/">cocoverse</a>
+      <h1>Ask <span id="pet-name">this pet</span></h1>
+      <p>This is the pet's AI twin. It grew only from real moments its owner shared, it names the card behind each answer, and it says so when it has no memory of something.</p>
+      <p id="pet-shared" class="twin-shared">Reading the link…</p>
+    </header>
+    <main>
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading" class="visually-hidden">Chat</h2>
+        <p class="assistant-note">The twin runs in your browser on the AI provider and key you choose in the settings below; your messages and the shared memories it reads go to that provider. cocoverse pays nothing and sees nothing of your key. Other agent sites can ask this twin too, with only what this link shares.</p>
+        <p id="assistant-status" role="status">Connecting the twin… If this message stays, the twin could not load.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

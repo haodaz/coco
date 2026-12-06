@@ -1,0 +1,11 @@
+:root { color-scheme: light; }
+body { margin: 0 auto; max-width: 1100px; padding: 24px 16px 48px; background: #f6f4fb; color: #1d2233; font: 16px/1.55 Inter, "Noto Sans SC", system-ui, sans-serif; }
+.twin-head { margin-bottom: 8px; }
+.twin-brand { color: #6d4fd1; font-weight: 600; text-decoration: none; letter-spacing: .02em; }
+.twin-head h1 { margin: 8px 0 4px; font-size: 32px; line-height: 1.2; }
+.twin-head p { margin: 4px 0; max-width: 720px; color: #4a5068; }
+.twin-shared { font-size: 14px; color: #646a80; }
+.assistant { margin-top: 24px; background: #fff; border: 1px solid #e7e9f2; border-radius: 16px; padding: 16px; }
+.assistant-note { font-size: 14px; color: #646a80; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 760px) { .assistant-panels { grid-template-columns: 1fr !important; } }

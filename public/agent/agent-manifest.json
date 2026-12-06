@@ -1,0 +1,78 @@
+{
+  "brand": "cocoverse pet twin",
+  "networks": [
+    {
+      "name": "pet_twin",
+      "front_man": "pet_twin",
+      "hocon": "./pet_twin.network.json",
+      "description": "Talk with a pet's AI twin. It answers in the pet's own voice, only from the real moments its owner shared, and names the cards each answer rests on.",
+      "tags": [
+        "agentified-website",
+        "pets",
+        "evidence-bound"
+      ],
+      "sample_queries": [
+        "Who are you?",
+        "What do you love to play with?",
+        "What are you like on walks?",
+        "Would you get along with a shy corgi who loves fetch?",
+        "How much do you eat, and do you take any medicine?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only. Other agent sites may run this network; its two reads reach them through the bridge."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "pet_twin",
+    "front_man": "pet_twin",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#6d4fd1"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "pet_twin",
+        "front_man": "pet_twin",
+        "aliases": [
+          "pet_twin"
+        ],
+        "url": "pet_twin"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_pet",
+      "find_memories"
+    ]
+  }
+}
