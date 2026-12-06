@@ -1,0 +1,17 @@
+:root { color-scheme: light; }
+body { margin: 0 auto; max-width: 1100px; padding: 24px 16px 48px; background: #fbf7f2; color: #2a211c; font: 16px/1.55 Inter, system-ui, sans-serif; }
+.eyebrow { margin: 0; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: #9a5a35; }
+.head h1 { margin: 4px 0; font-size: 36px; }
+.head p { max-width: 720px; margin: 4px 0; color: #5a4a40; }
+.demo { font-size: 14px; color: #8a776a; }
+h2 { font-size: 20px; margin: 28px 0 12px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+.card { margin: 0; background: #fff; border: 1px solid #ecdfd3; border-radius: 14px; overflow: hidden; }
+.card img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.card figcaption { padding: 8px 10px 10px; font-size: 14px; }
+.card figcaption span { display: block; font-size: 12px; color: #9a5a35; }
+.card figcaption p { margin: 4px 0 0; color: #5a4a40; }
+.assistant { margin-top: 28px; background: #fff; border: 1px solid #ecdfd3; border-radius: 16px; padding: 16px; }
+.assistant-note { font-size: 14px; color: #7a675b; }
+#agent-app { --ns-primary: #9a3f1c; --ns-accent: #7f3315; --ns-border: #ecdfd3; --ns-msgbg: #fbf4ec; --ns-fg: #2a211c; --ns-muted: #6e5c50; }
+@media (max-width: 760px) { .assistant-panels { grid-template-columns: 1fr !important; } }
