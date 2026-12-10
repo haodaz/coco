@@ -17,6 +17,8 @@ export async function GET(_req: Request, ctx: { params: Promise<{ token: string 
   const context = sharedContext(o);
   const byId = new Map(sharedCards(o.state, pet, share).map((c) => [c.id, c]));
   const slots = packFor(pet.species).quest;
+  // pictures go through the link's own media route, which serves only the character and the shared cards
+  const media = (f: string | null | undefined) => (f ? `/api/s/${token}/media/${f.replace("/api/art/", "").replace(/\?.*$/, "")}` : null);
   // the kind of moment, named as the owner chose it when making the link
   const kindOf = (c: { pattern?: keyof typeof SENSES | null; slotId?: string | null }) => {
     const p = c.pattern ?? slots.find((s) => s.id === c.slotId)?.pattern;
@@ -26,12 +28,13 @@ export async function GET(_req: Request, ctx: { params: Promise<{ token: string 
     {
       link: { kind: share.kind, label: share.label },
       pet: context.profile,
+      moods: Object.fromEntries(Object.entries(pet.character?.moods ?? {}).map(([m, frames]) => [m, frames.map((f) => media(f)!)])),
       sharedKinds: share.topics.filter((t) => kinds.has(t)).map((t) => SENSES[t]),
       memories: context.imprints
         .filter((m) => byId.has(m.id))
         .map((m) => {
           const c = byId.get(m.id)!;
-          return { id: m.id, card: c.name, line: c.line, kind: kindOf(c), moment: m.kind, date: m.date, seen: m.seen, ownerSaid: m.ownerSaid, traces: m.traces };
+          return { id: m.id, card: c.name, line: c.line, kind: kindOf(c), moment: m.kind, date: m.date, seen: m.seen, ownerSaid: m.ownerSaid, traces: m.traces, art: media(c.art) };
         }),
     },
     { headers: { "Cache-Control": "no-store" } },

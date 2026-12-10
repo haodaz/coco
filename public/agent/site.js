@@ -1,9 +1,6 @@
 // Mounts the assistant inside the existing page. Load it with:
 //   <script type="module" src="site.js"></script>
 // The page needs the mount markup from assistant-section.html.
-// The twin's data, read once to name the pet on the page. The assistant reads it again
-// through its own website_* tools.
-import { TwinData } from "./twin-data.js";
 
 /**
  * Boots the browser runtime in the page's assistant section.
@@ -16,7 +13,7 @@ export class AssistantMount {
   /**
    * The first chat message once the visitor has a key: what the assistant can do here.
    */
-  static GREETING = "Hi. Ask me anything about me. I only answer from the moments my owner shared, and I tell you which card I remember it from.";
+  static GREETING = "Hi. Ask me anything. I answer from the moments my person shared, and I show you the card I remember it from.";
 
   /**
    * The confirmation dialog's words for each irreversible action. Name each button after
@@ -50,8 +47,8 @@ export class AssistantMount {
       const needsKey = !booted.engine.mockLLM
         && (!booted.engine.byokKey || booted.engine.byokKey === "demo");
       status.textContent = needsKey
-        ? "Assistant needs your AI provider key. Add it in AI model settings below."
-        : "Assistant connected to this page.";
+        ? "To wake the twin, connect your own AI provider in AI model settings below. cocoverse pays nothing and never sees your key."
+        : "Here and listening. Ask anything, or tap a question.";
       if (!needsKey) {
         AssistantMount.greet();
       }
@@ -279,25 +276,6 @@ export class AssistantMount {
 }
 
 // Boot only in a browser. Node tests import this file to check the dialog's words.
-/**
- * Name the pet on the page, from the link it was opened with.
- */
-async function showPet() {
-  const name = document.querySelector("#pet-name");
-  const shared = document.querySelector("#pet-shared");
-  try {
-    const profile = await TwinData.profile();
-    document.title = `Ask ${profile.pet.name} · cocoverse`;
-    name.textContent = profile.pet.name;
-    shared.textContent = profile.sharedKinds.length
-      ? `Shared through this link: ${profile.sharedKinds.join(", ")}.`
-      : "This link shares no kinds of moment yet.";
-  } catch (error) {
-    shared.textContent = error.message;
-  }
-}
-
 if (typeof window !== "undefined") {
-  showPet();
   await AssistantMount.start();
 }

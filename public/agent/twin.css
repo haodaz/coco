@@ -1,11 +1,75 @@
-:root { color-scheme: light; }
-body { margin: 0 auto; max-width: 1100px; padding: 24px 16px 48px; background: #f6f4fb; color: #1d2233; font: 16px/1.55 Inter, "Noto Sans SC", system-ui, sans-serif; }
-.twin-head { margin-bottom: 8px; }
-.twin-brand { color: #6d4fd1; font-weight: 600; text-decoration: none; letter-spacing: .02em; }
-.twin-head h1 { margin: 8px 0 4px; font-size: 32px; line-height: 1.2; }
-.twin-head p { margin: 4px 0; max-width: 720px; color: #4a5068; }
-.twin-shared { font-size: 14px; color: #646a80; }
-.assistant { margin-top: 24px; background: #fff; border: 1px solid #e7e9f2; border-radius: 16px; padding: 16px; }
-.assistant-note { font-size: 14px; color: #646a80; }
+/* cocoverse look for the pet twin: lavender paper, ink, a little purple, Fraunces for the pet's own words. */
+:root { color-scheme: light; --paper: #faf9fe; --ivory: #f4f2fb; --ink: #1f1d33; --ink2: #5c5a75; --ink3: #8f8ca8; --line: #e6e3f2; --gold: #6d4fd1; --serif: Fraunces, Georgia, serif; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.55 Inter, "Noto Sans SC", system-ui, sans-serif; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-@media (max-width: 760px) { .assistant-panels { grid-template-columns: 1fr !important; } }
+
+.cv-bar { display: flex; align-items: center; gap: 12px; max-width: 1180px; margin: 0 auto; padding: 14px 20px; }
+.cv-brand { font-family: var(--serif); font-weight: 700; font-size: 20px; color: var(--ink); text-decoration: none; }
+.cv-bar-note { font-size: 12.5px; color: var(--ink3); }
+
+.cv-room { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 28px; max-width: 1180px; margin: 0 auto; padding: 0 20px 32px; align-items: start; }
+.cv-room > * { min-width: 0; }
+.cv-stage { position: sticky; top: 16px; text-align: center; padding: 8px 8px 0; }
+.cv-character { position: relative; width: 220px; aspect-ratio: 3 / 4; margin: 0 auto -6px; }
+.cv-character img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transform-origin: 50% 92%; filter: drop-shadow(0 14px 18px rgba(31, 29, 51, .14)); }
+.cv-character[data-mood="happy"] img { animation: cv-hop .9s ease-in-out infinite; }
+.cv-character[data-mood="confused"] img { animation: cv-tilt 1.6s ease-in-out infinite; }
+.cv-character[data-mood="close"] img { transform: scale(1.06) translateY(4px); transition: transform .4s; }
+.cv-character[data-mood="thinking"] img { animation: cv-breathe 2.2s ease-in-out infinite; }
+@keyframes cv-hop { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-10px); } }
+@keyframes cv-tilt { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-5deg); } }
+@keyframes cv-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.02); } }
+@media (prefers-reduced-motion: reduce) { .cv-character img { animation: none !important; transition: none !important; } }
+
+.cv-eyebrow { margin: 0; font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
+.cv-hello { margin: 4px 0 0; font-family: var(--serif); font-size: 36px; line-height: 1.1; font-weight: 700; }
+.cv-sub { margin: 8px auto 0; max-width: 320px; font-family: var(--serif); font-style: italic; font-size: 17px; color: var(--ink2); }
+.cv-label { margin: 18px 0 6px; font-size: 11.5px; color: var(--ink3); }
+.cv-kinds { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.cv-kinds li { padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; background: #fff; font-size: 12.5px; color: var(--ink2); }
+.cv-cards { display: flex; gap: 8px; margin-top: 14px; overflow-x: auto; padding: 2px 2px 8px; scroll-snap-type: x mandatory; }
+.cv-card { flex: 0 0 76px; margin: 0; scroll-snap-align: start; }
+.cv-card img { display: block; width: 76px; height: 106px; object-fit: cover; border-radius: 10px; box-shadow: 0 0 0 1px var(--line), 0 8px 16px -10px rgba(31, 29, 51, .35); }
+.cv-card figcaption { margin-top: 4px; font-size: 10.5px; line-height: 1.25; color: var(--ink2); }
+.cv-care { margin: 10px auto 0; max-width: 300px; font-size: 12px; color: var(--ink3); }
+
+.cv-chat.assistant { margin: 0; padding: 0; background: none; border: 0; }
+.cv-status { margin: 4px 0 10px; font-size: 13px; color: var(--ink3); }
+.cv-suggest { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.cv-suggest button { padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink2); font: inherit; font-size: 13px; cursor: pointer; }
+.cv-suggest button:hover { border-color: var(--gold); color: var(--ink); }
+body.cv-talking .cv-suggest { display: none; }
+
+/* the runtime's chat, dressed as a conversation with the pet */
+#agent-app { --ns-font: Inter, "Noto Sans SC", system-ui, sans-serif; --ns-bg: #fff; --ns-fg: var(--ink); --ns-primary: #5a3fb8; --ns-accent: #4a3399; --ns-border: var(--line); --ns-panelbg: #fff; --ns-msgbg: var(--ivory); --ns-muted: #646a80; --ns-user-bg: #ebe5fb; --ns-user-fg: var(--ink); }
+#agent-app [data-ns-slot="header"] { font-size: 13px; }
+#agent-app .assistant-panels { display: block; margin-top: 8px; }
+#agent-app.ns-composed-app [data-ns-slot="chat"] { height: max(480px, min(68vh, 640px)); }
+#agent-app [data-ns-slot="settings"] { margin-top: 12px; }
+#agent-app .ns-chat { border-radius: 18px; box-shadow: 0 18px 40px -28px rgba(31, 29, 51, .35); }
+#agent-app .ns-msg { border-radius: 18px; padding: 10px 14px; line-height: 1.55; }
+#agent-app .ns-msg.user { border-bottom-right-radius: 6px; }
+#agent-app .ns-msg.bot { background: #fff; border: 1px solid var(--line); border-bottom-left-radius: 6px; font-size: 15.5px; }
+#agent-app .ns-msg.bot.ns-turn-status { border-style: dashed; color: var(--ink3); }
+
+.cv-cites { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+.cv-cite { display: inline-flex; align-items: center; gap: 8px; padding: 5px 10px 5px 5px; border-radius: 12px; background: var(--paper); font-size: 12px; }
+.cv-cite img { width: 30px; height: 42px; object-fit: cover; border-radius: 6px; }
+.cv-cite b { display: block; font-weight: 600; }
+.cv-cite small { color: var(--ink3); }
+
+.cv-how { margin-top: 14px; font-size: 13px; color: var(--ink2); }
+.cv-how summary { cursor: pointer; color: var(--ink3); }
+.cv-how p { max-width: 680px; }
+
+@media (max-width: 860px) {
+  .cv-room { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 0 16px 24px; }
+  .cv-bar { padding: 12px 16px; }
+  .cv-stage { position: static; }
+  .cv-character { width: 150px; }
+  .cv-hello { font-size: 30px; }
+  body.cv-talking .cv-stage .cv-sub, body.cv-talking .cv-stage .cv-label, body.cv-talking .cv-stage .cv-kinds, body.cv-talking .cv-stage .cv-cards, body.cv-talking .cv-stage .cv-care { display: none; }
+  body.cv-talking .cv-character { width: 96px; }
+  #agent-app.ns-composed-app [data-ns-slot="chat"] { height: max(480px, 62vh); }
+}

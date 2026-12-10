@@ -91,6 +91,7 @@ export class TwinData {
       const text = (memory) => [memory.card, memory.line, memory.seen, memory.ownerSaid, ...(memory.traces || [])].join(" ").toLowerCase();
       found = found.filter((memory) => words.some((word) => text(memory).includes(word)));
     }
-    return { ok: true, count: found.length, memories: found.slice(0, 30) };
+    // pictures are for the page, not for the model
+    return { ok: true, count: found.length, memories: found.slice(0, 30).map(({ art, ...memory }) => memory) };
   }
 }
