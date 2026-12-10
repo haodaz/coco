@@ -6,11 +6,12 @@ import { packFor } from "@/lib/species";
 export const dynamic = "force-dynamic";
 
 // The pet's open agent reads this (Open Agentic Web): the same things the link's own page may show and talk about,
-// as plain data for the agent's tools. Sitter, playdate and public-universe links all work; a revoked link does not.
+// as plain data for the agent's tools. Only sitter and playdate links, where the owner picked the kinds of moment to
+// share; a public "universe" or card link shows a few paintings, not memories, so it is not an agent. A revoked link is not either.
 // It runs on this origin only (the agent's bridge frame and the agent page are both here), so it sends no CORS header.
 export async function GET(_req: Request, ctx: { params: Promise<{ token: string }> }) {
   const { token } = await ctx.params;
-  const o = await openShare(token, ["sitter", "playdate", "pet"]);
+  const o = await openShare(token, ["sitter", "playdate"]);
   if (!o) return NextResponse.json({ error: "This link is no longer active." }, { status: 404, headers: { "Cache-Control": "no-store" } });
   const { pet, share } = o;
   const kinds = new Set(packFor(pet.species).quest.map((q) => q.pattern));

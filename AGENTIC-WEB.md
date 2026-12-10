@@ -16,7 +16,7 @@ Everything before the tag [`before-agentic-web`](https://github.com/haodaz/coco/
 
 - **Network as data**: `public/agent/pet_twin.hocon` → `pet_twin.network.json`, with `agent-manifest.json`, `links.json` and `.well-known/` discovery files, served with CORS from every link's base.
 - **Runs in the browser**: the agentify-website runtime in `public/agent/runtime/`; cocoverse pays for no model calls.
-- **Private context, deny by default**: a link shares only the kinds of moment its owner picked; medicine, food amounts and the home never leave cocoverse. Turning the link off turns the agent off.
+- **Private context, deny by default**: only sitter and playdate links are agents (public card and universe links are not); a link shares only the kinds of moment its owner picked; medicine, food amounts and the home never leave cocoverse. Turning the link off turns the agent off.
 - **Site to site**: other agent sites run the twin in their own visitor's browser and read the same two tools through `bridge/`, only after their visitor agrees.
 
 ## To do
