@@ -1,0 +1,17 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "pet_twin",
+      "front_man": "pet_twin",
+      "aliases": [
+        "pet_twin"
+      ],
+      "url": "pet_twin"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

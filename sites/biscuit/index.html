@@ -1,0 +1,38 @@
+<!doctype html>
+<!-- Biscuit's twin: a small open agentic website that asks Coco's twin on cocoverse before a playdate. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Biscuit · a corgi's twin</title>
+    <link rel="stylesheet" href="assistant.css">
+    <link rel="stylesheet" href="biscuit.css">
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header class="head">
+      <p class="eyebrow">An open agentic website</p>
+      <h1>Biscuit</h1>
+      <p>A corgi's AI twin. It knows only the six moments below, and it can ask Coco's twin on cocoverse before the two of them meet.</p>
+      <p class="demo">Biscuit is a demo pet: its photos were made with Muse Image.</p>
+    </header>
+    <section aria-labelledby="cards-heading">
+      <h2 id="cards-heading">Biscuit's cards</h2>
+      <div id="cards" class="cards"></div>
+    </section>
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask Biscuit</h2>
+      <p>Ask about Biscuit, or try "Would you and Coco get along on a playdate?"</p>
+      <p class="assistant-note">The twin runs in your browser on the AI provider and key you choose in the settings below; your messages and Biscuit's cards go to that provider. Before it asks Coco's twin, you see a card naming cocoverse and the question, and nothing is sent unless you allow it.</p>
+      <p id="assistant-status" role="status">Connecting Biscuit… If this message stays, the twin could not load. The cards above still work.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </body>
+</html>

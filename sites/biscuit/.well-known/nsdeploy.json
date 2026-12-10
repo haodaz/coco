@@ -1,0 +1,17 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "biscuit",
+      "front_man": "biscuit",
+      "aliases": [
+        "biscuit"
+      ],
+      "url": "biscuit"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

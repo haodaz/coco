@@ -1,0 +1,53 @@
+<!doctype html>
+<!-- A cocoverse pet twin as an open agentic website. Opened from a shared link: /a/<token>/chat -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Talk with a pet · cocoverse</title>
+    <link rel="icon" href="/icon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assistant.css">
+    <link rel="stylesheet" href="twin.css">
+    <script type="module" src="stage.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header class="cv-bar">
+      <a class="cv-brand" href="https://www.cocoverse.app/">cocoverse</a>
+      <span class="cv-bar-note">An open agentic website · runs on your own AI key</span>
+    </header>
+    <main class="cv-room">
+      <aside class="cv-stage" aria-labelledby="pet-hello">
+        <div id="pet-character" class="cv-character" aria-hidden="true"></div>
+        <p class="cv-eyebrow">A pet's AI twin</p>
+        <h1 id="pet-hello" class="cv-hello">Hi, I'm <span data-pet-name>this pet</span>.</h1>
+        <p class="cv-sub">Ask me anything. I answer only from moments my person shared, and I show you the card I remember it from.</p>
+        <p id="pet-shared" class="cv-label">Shared with you</p>
+        <ul id="pet-kinds" class="cv-kinds"></ul>
+        <div id="pet-cards" class="cv-cards" aria-label="Shared cards"></div>
+        <p class="cv-care">Food amounts, medicine and house rules: please ask my person directly.</p>
+      </aside>
+
+      <section id="assistant" class="assistant cv-chat" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading" class="visually-hidden">Talk with <span data-pet-name>the pet</span></h2>
+        <p id="assistant-status" role="status" class="cv-status">Waking the twin… If this stays, it could not load.</p>
+        <div id="pet-suggest" class="cv-suggest" aria-label="Questions to start with"></div>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+          <details class="cv-how">
+            <summary>How this twin works</summary>
+            <p>Two small agents run in your browser: a memory keeper reads only the cards this link shares, and the pet speaks from what it finds. Your messages and those cards go to the AI provider you chose in the settings; cocoverse never sees your key. Other agent websites can ask this twin too, with the same cards and nothing more, and only after their visitor agrees.</p>
+            <div data-ns-slot="agents"></div>
+          </details>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
