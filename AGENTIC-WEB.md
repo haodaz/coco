@@ -11,6 +11,7 @@ Everything before the tag [`before-agentic-web`](https://github.com/haodaz/coco/
 | 2026-12-06 | Biscuit (`sites/biscuit`), a second agent site on its own origin: before a playdate it asks Coco's twin, after the visitor agrees on a consent card, and writes a playdate note with one of four verdicts and reasons tied to cards on both sides. |
 | 2026-12-10 | First live runs on Otari: Coco's twin answers from its cards and refuses care questions; Biscuit → Coco playdate works end to end. |
 | 2026-12-10 | The twin's page became the pet: its animated character (thinking, leaning in on a consent card, happy or puzzled after an answer), the shared card paintings, and the cards each answer names shown under it. |
+| 2026-12-27 | Biscuit went live on its own origin, https://biscuit-twin.vercel.app, and asks Coco's twin through a real cocoverse.app playdate link: the consent card names www.cocoverse.app, and the playdate note cites cards from both pets. |
 
 ## How it fits the spec
 
@@ -25,7 +26,7 @@ Everything before the tag [`before-agentic-web`](https://github.com/haodaz/coco/
 - [ ] Tighten grounding: no small inferences beyond the cards ("fan of soft things", "no chasing").
 - [x] Production playdate link from cocoverse.app in `sites/biscuit/biscuit.hocon` (tools, link_labels, instruction tool name) and `allowed_peers` (2026-12-27; `check_partner.mjs` passes from Biscuit's origin).
 - [ ] Bring both sites' runtime and build up to the current agentify-website skill (it now wants each agent to list its `website_*` tools).
-- [ ] Deploy Biscuit on its own host (separate origin); check both sites with `check_partner.mjs`.
+- [x] Biscuit on its own host, https://biscuit-twin.vercel.app (2026-12-27); `check_partner.mjs` passes for both sites.
 - [ ] A way into the agent page from cocoverse itself (a "Talk to the open twin" link on playdate and sitter links).
 - [ ] Spec checks still to show: an over-budget request, a denied origin and an invalid network each stop with a visible error.
 - [ ] List both sites in the challenge's `docs/agentic_websites.md` (pull request).
