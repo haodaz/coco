@@ -465,6 +465,8 @@ export const ZH: Record<string, string> = {
   "Copied": "已复制",
   "Copy link": "复制链接",
   "Open": "打开",
+  "Open twin": "开放分身",
+  "Talk to {name}'s open twin: the same link as an open agent site": "和 {name} 的开放分身聊：同一条链接，也是一个开放的智能体网站",
   "Switch off this link? {name}'s twin will stop answering on it.": "要关掉这个链接吗？{name}的分身将不再通过它回答。",
   "Switch off": "关掉",
   "Share these kinds of moment": "分享这些瞬间",
