@@ -1,0 +1,11 @@
+{
+  "llm_config": { "model_name": "alibaba/qwen3.8-flash" },
+  "tools": [
+    {
+      "name": "greeter",
+      "function": { "description": "Greets the visitor.", "parameters": { "type": "object", "properties": { "request": { "type": "string" } }, "required": ["request"] } },
+      "instructions": "Greet the visitor, then ask the helper.",
+      "tools": ["helper_that_does_not_exist"]
+    }
+  ]
+}

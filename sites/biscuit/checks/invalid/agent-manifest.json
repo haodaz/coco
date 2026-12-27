@@ -1,0 +1,9 @@
+{
+  "brand": "A broken network, published on purpose",
+  "networks": [
+    { "name": "broken", "front_man": "greeter", "hocon": "./broken.network.json", "description": "Used by Biscuit's safety checks page. It must never run." }
+  ],
+  "llm_router": { "base_url": "https://api.otari.ai/api/v1", "mock": false },
+  "allowed_peers": [],
+  "peer_policy": { "mode": "closed", "deny_origins": [] }
+}
