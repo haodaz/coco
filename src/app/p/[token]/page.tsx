@@ -62,6 +62,7 @@ export default function InvitePage({ params }: { params: Promise<{ token: string
               ) : (
                 <Link href={`/login?next=${encodeURIComponent(`/p/${token}`)}`} className="mt-6 inline-block rounded-xl bg-[var(--ink)] px-5 py-3 text-[15px] font-semibold text-white">Sign in to bring your pet</Link>
               )}
+              <p className="mt-4 text-[12.5px] text-[var(--ink3)]">Have an agent of your own? <a href={`/a/${token}/chat`} className="underline decoration-[var(--line)] underline-offset-2 hover:text-[var(--ink2)]">Talk to {host.name}&apos;s open twin</a></p>
             </div>
           </div>
         ) : (

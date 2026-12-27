@@ -110,7 +110,7 @@ export default function SitterPage({ params }: { params: Promise<{ token: string
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={`Ask ${p.name} about ${her} day`} className="min-w-0 flex-1 bg-transparent px-2 py-2 text-[15px] outline-none" />
             <button disabled={!!pending || !q.trim()} className="rounded-xl bg-[var(--ink)] px-4 py-2 text-[14px] font-semibold text-white disabled:opacity-40">Ask</button>
           </form>
-          <p className="mt-1.5 text-center text-[11.5px] text-[var(--ink3)]">{p.name}&apos;s person can see what you ask here.</p>
+          <p className="mt-1.5 text-center text-[11.5px] text-[var(--ink3)]">{p.name}&apos;s person can see what you ask here. <a href={`/a/${token}/chat`} className="underline decoration-[var(--line)] underline-offset-2 hover:text-[var(--ink2)]">Or talk to {p.name}&apos;s open twin with your own AI</a></p>
         </div>
       </div>
     </main>

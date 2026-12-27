@@ -1,6 +1,6 @@
 "use client";
 
-import { Copy, ExternalLink, X } from "lucide-react";
+import { Copy, ExternalLink, Sparkles, X } from "lucide-react";
 import { useState } from "react";
 import LinkMaker from "@/components/LinkMaker";
 import PlaydateView from "@/components/PlaydateView";
@@ -91,6 +91,8 @@ function LinkRow({ s, pet, state, onChange }: { s: Share; pet: Pet; state: State
       </div>
       <button onClick={async () => { await navigator.clipboard.writeText(url); setCopied(true); setTimeout(() => setCopied(false), 1500); }} className="flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-[13px] text-[var(--ink2)] hover:bg-[rgba(35,32,27,.05)]"><Copy size={14} />{copied ? tr("Copied") : tr("Copy link")}</button>
       <a href={url} target="_blank" rel="noreferrer" className="flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-[13px] text-[var(--ink2)] hover:bg-[rgba(35,32,27,.05)]"><ExternalLink size={14} />{tr("Open")}</a>
+      {/* sitter and playdate links are also open agent sites: the twin's own page, run on the visitor's AI */}
+      {(s.kind === "sitter" || s.kind === "playdate") && <a href={`/a/${s.token}/chat`} target="_blank" rel="noreferrer" title={tr("Talk to {name}'s open twin: the same link as an open agent site", { name: pet.name })} className="flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-[13px] text-[#5b3fb0] hover:bg-[#efe9ff]"><Sparkles size={14} />{tr("Open twin")}</a>}
       <button onClick={async () => { if (confirm(tr("Switch off this link? {name}'s twin will stop answering on it.", { name: pet.name }))) { await call("/api/shares", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "revoke", token: s.token }) }); onChange(); } }} className="flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-[13px] text-[#cf1322] hover:bg-[#fff1f0]"><X size={14} />{tr("Switch off")}</button>
     </div>
   );
