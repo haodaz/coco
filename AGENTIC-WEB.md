@@ -23,7 +23,8 @@ Everything before the tag [`before-agentic-web`](https://github.com/haodaz/coco/
 
 - [ ] Page finish: bring the twin's page up to the rest of cocoverse (card frames and holo, the pack-opening feel, the memory graph), and give Biscuit the same care.
 - [ ] Tighten grounding: no small inferences beyond the cards ("fan of soft things", "no chasing").
-- [ ] Production playdate link from cocoverse.app → put its network URL in `sites/biscuit/biscuit.hocon` (tools, link_labels, instruction tool name) and `allowed_peers`; rebuild.
+- [x] Production playdate link from cocoverse.app in `sites/biscuit/biscuit.hocon` (tools, link_labels, instruction tool name) and `allowed_peers` (2026-12-27; `check_partner.mjs` passes from Biscuit's origin).
+- [ ] Bring both sites' runtime and build up to the current agentify-website skill (it now wants each agent to list its `website_*` tools).
 - [ ] Deploy Biscuit on its own host (separate origin); check both sites with `check_partner.mjs`.
 - [ ] A way into the agent page from cocoverse itself (a "Talk to the open twin" link on playdate and sitter links).
 - [ ] Spec checks still to show: an over-budget request, a denied origin and an invalid network each stop with a visible error.
