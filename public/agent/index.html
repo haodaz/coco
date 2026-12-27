@@ -30,11 +30,32 @@
         <div id="pet-cards" class="cv-cards" aria-label="Shared cards"></div>
         <p class="cv-care">Food amounts, medicine and house rules: please ask my person directly.</p>
       </aside>
+      <dialog id="pet-card" class="cv-open" aria-labelledby="pet-card-name">
+        <div id="pet-card-face"></div>
+        <div class="cv-open-words">
+          <p id="pet-card-kind" class="cv-eyebrow"></p>
+          <h2 id="pet-card-name" class="cv-open-name"></h2>
+          <p id="pet-card-line" class="cv-open-line"></p>
+          <div class="cv-open-ways">
+            <button type="button" id="pet-card-ask" class="cv-wake-main"></button>
+            <button type="button" id="pet-card-close">Close</button>
+          </div>
+        </div>
+      </dialog>
 
       <section id="assistant" class="assistant cv-chat" aria-labelledby="assistant-heading">
         <h2 id="assistant-heading" class="visually-hidden">Talk with <span data-pet-name>the pet</span></h2>
         <p id="assistant-status" role="status" class="cv-status">Waking the twin… If this stays, it could not load.</p>
         <div id="pet-suggest" class="cv-suggest" aria-label="Questions to start with"></div>
+        <div id="pet-wake" class="cv-wake">
+          <p class="cv-wake-words">I need an AI to think with. Bring yours, and I'll wake up.</p>
+          <p class="cv-wake-note">This twin runs in your browser, on an AI provider you choose. cocoverse pays nothing and never sees your key.</p>
+          <div class="cv-wake-ways">
+            <button type="button" class="cv-wake-main" data-wake="ns-connect-otari">Connect with Otari</button>
+            <button type="button" data-wake="ns-connect-openrouter">Connect with OpenRouter</button>
+          </div>
+          <button type="button" class="cv-wake-own" data-wake="own">I have my own API key</button>
+        </div>
         <div id="agent-app">
           <div data-ns-slot="header"></div>
           <div class="assistant-panels">
