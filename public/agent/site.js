@@ -47,7 +47,7 @@ export class AssistantMount {
       const needsKey = !booted.engine.mockLLM
         && (!booted.engine.byokKey || booted.engine.byokKey === "demo");
       status.textContent = needsKey
-        ? "To wake the twin, connect your own AI provider in AI model settings below. cocoverse pays nothing and never sees your key."
+        ? ""
         : "Here and listening. Ask anything, or tap a question.";
       if (!needsKey) {
         AssistantMount.greet();

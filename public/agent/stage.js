@@ -76,21 +76,105 @@ export class Stage {
     if (!Stage.character) {
       host.remove();
     }
+    Stage.pet = pet;
     Stage.cards = data.memories.filter((memory) => memory.art);
     const strip = document.querySelector("#pet-cards");
-    strip.replaceChildren(...Stage.cards.map(Stage.cardTile));
+    strip.replaceChildren(...Stage.cards.map((memory) => {
+      const tile = Stage.cardFace(memory, "button");
+      tile.addEventListener("click", () => Stage.open(memory));
+      return tile;
+    }));
+    Stage.wake();
     Stage.suggest(pet);
     Stage.watchChat();
   }
 
-  static cardTile(memory) {
-    const figure = document.createElement("figure");
-    figure.className = "cv-card";
-    figure.title = `${memory.card} · ${memory.kind}`;
-    const img = Object.assign(document.createElement("img"), { src: memory.art, alt: memory.card, loading: "lazy" });
-    const caption = Object.assign(document.createElement("figcaption"), { textContent: memory.card });
-    figure.append(img, caption);
-    return figure;
+  /**
+   * One shared card as a collectible: the painting, its name on it, a rim that catches the light,
+   * and a tilt toward the pointer, like the cards inside cocoverse.
+   *
+   * :param memory: The shared memory, with card, kind and art.
+   * :param tag: "button" for a card that opens, "div" for the opened card.
+   * :return: The card element.
+   */
+  static cardFace(memory, tag) {
+    const card = document.createElement(tag);
+    card.className = "cv-card";
+    if (tag === "button") {
+      card.type = "button";
+      card.setAttribute("aria-label", `${memory.card}, ${memory.kind}. Open this card.`);
+    }
+    const inner = Object.assign(document.createElement("span"), { className: "cv-card-in" });
+    const img = Object.assign(document.createElement("img"), { src: memory.art, alt: tag === "button" ? "" : memory.card, loading: "lazy", draggable: false });
+    const text = Object.assign(document.createElement("span"), { className: "cv-card-text" });
+    text.append(Object.assign(document.createElement("b"), { textContent: memory.card }), Object.assign(document.createElement("small"), { textContent: memory.kind }));
+    inner.append(img, Object.assign(document.createElement("span"), { className: "cv-card-rim" }), text, Object.assign(document.createElement("span"), { className: "cv-card-glare" }));
+    card.append(inner);
+    const turn = (event) => {
+      const box = card.getBoundingClientRect();
+      const x = Math.min(1, Math.max(0, (event.clientX - box.left) / box.width));
+      const y = Math.min(1, Math.max(0, (event.clientY - box.top) / box.height));
+      card.style.setProperty("--px", `${x * 100}%`);
+      card.style.setProperty("--py", `${y * 100}%`);
+      card.style.setProperty("--rx", `${((0.5 - y) * 18).toFixed(2)}deg`);
+      card.style.setProperty("--ry", `${((x - 0.5) * 22).toFixed(2)}deg`);
+      card.style.setProperty("--on", "1");
+    };
+    const rest = () => {
+      for (const name of ["--rx", "--ry", "--on"]) {
+        card.style.removeProperty(name);
+      }
+    };
+    card.addEventListener("pointermove", turn);
+    card.addEventListener("pointerleave", rest);
+    card.addEventListener("pointercancel", rest);
+    return card;
+  }
+
+  /** Open one card large, with the pet's own line, and a way to ask the pet about that moment. */
+  static open(memory) {
+    const dialog = document.querySelector("#pet-card");
+    document.querySelector("#pet-card-face").replaceChildren(Stage.cardFace(memory, "div"));
+    document.querySelector("#pet-card-kind").textContent = memory.kind;
+    document.querySelector("#pet-card-name").textContent = memory.card;
+    document.querySelector("#pet-card-line").textContent = memory.line ? `\u201c${memory.line}\u201d` : "";
+    const ask = document.querySelector("#pet-card-ask");
+    const asleep = document.body.classList.contains("cv-asleep");
+    ask.textContent = asleep ? `Wake ${Stage.pet.name} to ask` : `Ask ${Stage.pet.name} about this`;
+    ask.onclick = () => {
+      dialog.close();
+      if (asleep) {
+        document.querySelector("#pet-wake").scrollIntoView({ behavior: "smooth", block: "center" });
+      } else {
+        Stage.ask(`Tell me about ${memory.card}.`);
+      }
+    };
+    document.querySelector("#pet-card-close").onclick = () => dialog.close();
+    dialog.onclick = (event) => {
+      if (event.target === dialog) {
+        dialog.close(); // a click on the veil
+      }
+    };
+    dialog.showModal();
+  }
+
+  /**
+   * The wake card's buttons press the runtime's own, so signing in and keys stay the runtime's work.
+   */
+  static wake() {
+    for (const button of document.querySelectorAll("#pet-wake [data-wake]")) {
+      button.addEventListener("click", () => {
+        const settings = document.querySelector("#agent-app .ns-settings");
+        if (button.dataset.wake === "own") {
+          if (settings) {
+            settings.open = true;
+            settings.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+          return;
+        }
+        document.getElementById(button.dataset.wake)?.click();
+      });
+    }
   }
 
   /** Questions a stranger can tap, so nobody has to think of the first one. */
@@ -134,6 +218,21 @@ export class Stage {
         }
       }
       document.body.classList.toggle("cv-talking", msgs.querySelectorAll(".ns-msg.user").length > 0);
+      // the first questions belong in the room, just above the composer
+      const composer = app.querySelector(".ns-chat > .ns-inputbar");
+      const suggest = document.querySelector("#pet-suggest");
+      if (composer && suggest && suggest.nextElementSibling !== composer) {
+        composer.before(suggest);
+      }
+      // asleep: no AI connected yet (the runtime's own "API key required" badge)
+      const asleep = !!app.querySelector(".ns-llmbadge.error");
+      document.body.classList.toggle("cv-asleep", asleep);
+      document.body.classList.toggle("cv-awake", !asleep && !!app.querySelector(".ns-llmbadge"));
+      const settings = app.querySelector(".ns-settings");
+      if (asleep && settings && !Stage.tucked) {
+        Stage.tucked = true;
+        settings.open = false; // the wake card leads; the full settings stay one tap away
+      }
       if (!Stage.character) {
         return;
       }
