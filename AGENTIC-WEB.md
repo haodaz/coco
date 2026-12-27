@@ -28,7 +28,7 @@ Everything before the tag [`before-agentic-web`](https://github.com/haodaz/coco/
 - [ ] Bring both sites' runtime and build up to the current agentify-website skill (it now wants each agent to list its `website_*` tools).
 - [x] Biscuit on its own host, https://biscuit-twin.vercel.app (2026-12-27); `check_partner.mjs` passes for both sites.
 - [x] A way into the agent page from cocoverse itself: "Open twin" on each sitter and playdate link under Friends, and a quiet link on the sitter and playdate pages (2026-12-27).
-- [ ] Spec checks still to show: an over-budget request, a denied origin and an invalid network each stop with a visible error.
+- [x] Spec checks shown: `sites/biscuit/checks.html` ("What Biscuit will not do") makes a denied origin, an over-budget second call, a composition cycle and an invalid network on the real runtime and shows each one stopped with the runtime's error (2026-12-27).
 - [ ] List both sites in the challenge's `docs/agentic_websites.md` (pull request).
 - [ ] Video under 2 minutes, in Elodie's own voice; screenshots; Devpost description; Otari account email and one-line feedback.
 - [ ] Before submitting: remove local test links, check the live pages once more.

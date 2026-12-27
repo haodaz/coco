@@ -15,3 +15,12 @@ h2 { font-size: 20px; margin: 28px 0 12px; }
 .assistant-note { font-size: 14px; color: #7a675b; }
 #agent-app { --ns-primary: #9a3f1c; --ns-accent: #7f3315; --ns-border: #ecdfd3; --ns-msgbg: #fbf4ec; --ns-fg: #2a211c; --ns-muted: #6e5c50; }
 @media (max-width: 760px) { .assistant-panels { grid-template-columns: 1fr !important; } }
+.foot { margin-top: 28px; font-size: 14px; color: #8a776a; }
+.foot a, .head a { color: #9a3f1c; }
+.checks { list-style: none; margin: 24px 0 12px; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+.check { background: #fff; border: 1px solid #ecdfd3; border-radius: 14px; padding: 16px; }
+.check h2 { margin: 0 0 6px; font-size: 18px; }
+.check p { margin: 0; font-size: 14px; color: #5a4a40; }
+.check .verdict { margin-top: 12px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #9a3f1c; }
+.check.ran .verdict { color: #b00020; }
+.check pre { margin: 6px 0 0; padding: 10px 12px; background: #fbf4ec; border-radius: 10px; font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre-wrap; overflow-wrap: anywhere; color: #2a211c; }
