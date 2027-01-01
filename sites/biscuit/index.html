@@ -5,35 +5,63 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Biscuit · a corgi's twin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assistant.css">
     <link rel="stylesheet" href="biscuit.css">
     <script type="module" src="site.js"></script>
   </head>
-  <body>
-    <header class="head">
-      <p class="eyebrow">An open agentic website</p>
-      <h1>Biscuit</h1>
-      <p>A corgi's AI twin. It knows only the six moments below, and it can ask Coco's twin on cocoverse before the two of them meet.</p>
-      <p class="demo">Biscuit is a demo pet: its photos were made with Muse Image.</p>
+  <body class="bk-home">
+    <header class="bk-bar">
+      <span class="bk-brand">Biscuit</span>
+      <span class="bk-bar-note">An open agentic website · runs on your own AI key</span>
     </header>
-    <section aria-labelledby="cards-heading">
-      <h2 id="cards-heading">Biscuit's cards</h2>
-      <div id="cards" class="cards"></div>
-    </section>
-    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
-      <h2 id="assistant-heading">Ask Biscuit</h2>
-      <p>Ask about Biscuit, or try "Would you and Coco get along on a playdate?"</p>
-      <p class="assistant-note">The twin runs in your browser on the AI provider and key you choose in the settings below; your messages and Biscuit's cards go to that provider. Before it asks Coco's twin, you see a card naming cocoverse and the question, and nothing is sent unless you allow it.</p>
-      <p id="assistant-status" role="status">Connecting Biscuit… If this message stays, the twin could not load. The cards above still work.</p>
-      <div id="agent-app">
-        <div data-ns-slot="header"></div>
-        <div class="assistant-panels">
-          <div data-ns-slot="chat"></div>
-          <div data-ns-slot="agents"></div>
+    <main class="bk-room">
+      <aside class="bk-stage" aria-labelledby="biscuit-hello">
+        <div id="cards" class="bk-fan" aria-label="Biscuit's six cards"></div>
+        <p class="eyebrow">A corgi's AI twin</p>
+        <h1 id="biscuit-hello" class="bk-hello">Hi, I'm Biscuit.</h1>
+        <p class="bk-sub">I know these six moments, nothing more. Before I meet a new dog, I ask their twin first.</p>
+        <p class="bk-friend">Right now that is <a id="partner-link" href="https://www.cocoverse.app/">Coco's twin on cocoverse</a>. Nothing is sent until you say yes.</p>
+        <p class="demo">Biscuit is a demo pet: its photos were made with Muse Image.</p>
+      </aside>
+      <dialog id="open-card" class="bk-open" aria-labelledby="open-card-name">
+        <div id="open-card-face"></div>
+        <div>
+          <p id="open-card-kind" class="eyebrow"></p>
+          <h2 id="open-card-name" class="bk-open-name"></h2>
+          <p id="open-card-line" class="bk-open-line"></p>
+          <div class="bk-ways">
+            <button type="button" id="open-card-ask" class="bk-main"></button>
+            <button type="button" id="open-card-close">Close</button>
+          </div>
         </div>
-        <div data-ns-slot="settings"></div>
-      </div>
-    </section>
+      </dialog>
+
+      <section id="assistant" class="assistant bk-chat" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading" class="visually-hidden">Ask Biscuit</h2>
+        <p id="assistant-status" role="status">Waking Biscuit… If this stays, the twin could not load. The cards still work.</p>
+        <div id="suggest" class="bk-suggest" aria-label="Questions to start with"></div>
+        <div id="wake" class="bk-wake">
+          <p class="bk-wake-words">I need an AI to think with. Bring yours, and I'll wake up.</p>
+          <p class="bk-wake-note">This twin runs in your browser, on an AI provider you choose. Your messages and Biscuit's cards go to that provider; this site pays nothing and never sees your key.</p>
+          <div class="bk-ways">
+            <button type="button" class="bk-main" data-wake="ns-connect-otari">Connect with Otari</button>
+            <button type="button" data-wake="ns-connect-openrouter">Connect with OpenRouter</button>
+          </div>
+          <button type="button" class="bk-own" data-wake="own">I have my own API key</button>
+        </div>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </main>
     <p class="foot"><a href="checks.html">What Biscuit will not do</a>: four requests this site stops, run in your browser.</p>
   </body>
 </html>

@@ -1,20 +1,115 @@
-:root { color-scheme: light; }
-body { margin: 0 auto; max-width: 1100px; padding: 24px 16px 48px; background: #fbf7f2; color: #2a211c; font: 16px/1.55 Inter, system-ui, sans-serif; }
-.eyebrow { margin: 0; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: #9a5a35; }
+/* Biscuit's own look: warm paper, brown ink, a rust accent, Fraunces for Biscuit's own words. */
+:root { color-scheme: light; --paper: #fbf7f2; --ink: #2a211c; --ink2: #5a4a40; --ink3: #8a776a; --line: #ecdfd3; --rust: #9a3f1c; --serif: Fraunces, Georgia, serif; }
+* { box-sizing: border-box; }
+body { margin: 0 auto; max-width: 1100px; padding: 24px 16px 48px; background: var(--paper); color: var(--ink); font: 16px/1.55 Inter, system-ui, sans-serif; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.eyebrow { margin: 0; font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--rust); }
 .head h1 { margin: 4px 0; font-size: 36px; }
-.head p { max-width: 720px; margin: 4px 0; color: #5a4a40; }
-.demo { font-size: 14px; color: #8a776a; }
+.head p { max-width: 720px; margin: 4px 0; color: var(--ink2); }
+.demo { font-size: 12.5px; color: var(--ink3); }
 h2 { font-size: 20px; margin: 28px 0 12px; }
-.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
-.card { margin: 0; background: #fff; border: 1px solid #ecdfd3; border-radius: 14px; overflow: hidden; }
-.card img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-.card figcaption { padding: 8px 10px 10px; font-size: 14px; }
-.card figcaption span { display: block; font-size: 12px; color: #9a5a35; }
-.card figcaption p { margin: 4px 0 0; color: #5a4a40; }
-.assistant { margin-top: 28px; background: #fff; border: 1px solid #ecdfd3; border-radius: 16px; padding: 16px; }
-.assistant-note { font-size: 14px; color: #7a675b; }
-#agent-app { --ns-primary: #9a3f1c; --ns-accent: #7f3315; --ns-border: #ecdfd3; --ns-msgbg: #fbf4ec; --ns-fg: #2a211c; --ns-muted: #6e5c50; }
-@media (max-width: 760px) { .assistant-panels { grid-template-columns: 1fr !important; } }
+
+/* home page */
+body.bk-home { max-width: 1220px; padding: 0 20px 40px; font-size: 15px; }
+.bk-bar { display: flex; align-items: baseline; gap: 12px; padding: 16px 0; }
+.bk-brand { font-family: var(--serif); font-weight: 700; font-size: 20px; }
+.bk-bar-note { font-size: 12.5px; color: var(--ink3); }
+.bk-room { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 32px; align-items: start; }
+.bk-room > * { min-width: 0; }
+.bk-stage { position: sticky; top: 16px; text-align: center; }
+.bk-hello { margin: 4px 0 0; font-family: var(--serif); font-size: 36px; line-height: 1.1; }
+.bk-sub { margin: 8px auto 0; max-width: 330px; font-family: var(--serif); font-style: italic; font-size: 17px; color: var(--ink2); }
+.bk-friend { margin: 14px auto 0; max-width: 320px; font-size: 13.5px; color: var(--ink2); }
+.bk-friend a, .foot a, .head a { color: var(--rust); }
+.bk-stage .demo { margin: 10px 0 0; }
+
+/* Biscuit's six cards, laid out to be picked up. Each turns toward the pointer and opens. */
+.bk-fan { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 8px 0 22px; }
+.bk-card { --rx: 0deg; --ry: 0deg; --px: 50%; --py: 50%; --on: 0; width: 100%; aspect-ratio: 5 / 7; margin: 0; padding: 0; border: 0; background: none; font: inherit; color: #fff; text-align: left; perspective: 700px; container-type: inline-size; transition: transform .25s ease-out; }
+button.bk-card { cursor: pointer; }
+button.bk-card:hover, button.bk-card:focus-visible { z-index: 2; transform: translateY(-4px); outline: none; }
+button.bk-card:focus-visible .bk-card-in { box-shadow: 0 0 0 2px var(--rust), 0 14px 22px -14px rgba(42, 33, 28, .55); }
+.bk-card-in { position: relative; display: block; width: 100%; height: 100%; border-radius: 9cqw; overflow: hidden; transform: rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .35s ease-out; box-shadow: 0 14px 22px -14px rgba(42, 33, 28, .55), 0 2px 5px rgba(42, 33, 28, .14); }
+.bk-card:hover .bk-card-in { transition-duration: .08s; }
+.bk-card-in > * { position: absolute; inset: 0; }
+.bk-card img { width: 100%; height: 100%; object-fit: cover; }
+.bk-card-rim { padding: 3.2cqw; border-radius: inherit; background: linear-gradient(115deg, #ffd9a0, #fff3d6, #f2b38a, #ffe9c2, #e9a06c, #ffd9a0) var(--px) var(--py) / 300% 300%; -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.bk-card-text { display: flex; flex-direction: column; justify-content: flex-end; padding: 8cqw 8cqw 7cqw; background: linear-gradient(to top, rgba(30, 18, 10, .8) 0%, rgba(30, 18, 10, .3) 28%, transparent 46%); }
+.bk-card-text b { font-size: max(11px, 6.6cqw); line-height: 1.2; text-shadow: 0 1px 2px rgba(0, 0, 0, .4); }
+.bk-card-text small { margin-top: 2px; font-size: max(9px, 4.4cqw); letter-spacing: .12em; text-transform: uppercase; opacity: .75; }
+.bk-card-glare { mix-blend-mode: overlay; opacity: calc(var(--on) * .9); background: radial-gradient(farthest-corner circle at var(--px) var(--py), rgba(255, 255, 255, .75) 0%, rgba(255, 255, 255, .18) 28%, rgba(0, 0, 0, .25) 90%); transition: opacity .3s; }
+@media (prefers-reduced-motion: reduce) { .bk-card, .bk-card-in { transition: none; } .bk-card-in { transform: none; } }
+
+/* one card, opened */
+.bk-open { width: min(92vw, 640px); padding: 28px; border: 0; border-radius: 24px; background: var(--paper); color: var(--ink); box-shadow: 0 40px 80px -30px rgba(42, 33, 28, .5); }
+.bk-open::backdrop { background: rgba(42, 33, 28, .4); backdrop-filter: blur(3px); }
+.bk-open[open] { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 28px; align-items: center; }
+.bk-open .bk-card { width: 220px; }
+.bk-open-name { margin: 6px 0 0; font-family: var(--serif); font-size: 28px; line-height: 1.15; }
+.bk-open-line { margin: 12px 0 0; font-family: var(--serif); font-style: italic; font-size: 18px; line-height: 1.45; color: var(--ink2); }
+.bk-ways { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.bk-ways button { padding: 11px 18px; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); font: inherit; font-size: 14.5px; font-weight: 600; cursor: pointer; }
+.bk-ways button:hover { border-color: var(--rust); }
+.bk-ways .bk-main { border-color: var(--ink); background: var(--ink); color: #fff; }
+
+/* the room where the visitor talks with Biscuit */
+.bk-chat.assistant { margin: 0; padding: 0; background: none; border: 0; }
+#assistant-status { margin: 4px 0 10px; font-size: 13px; color: var(--ink3); }
+body.bk-asleep #assistant-status, body.bk-awake #assistant-status { display: none; }
+.bk-suggest { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.ns-chat > .bk-suggest { margin: 0; padding: 0 14px 10px; }
+.bk-suggest button { padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink2); font: inherit; font-size: 13px; cursor: pointer; }
+.bk-suggest button:hover { border-color: var(--rust); color: var(--ink); }
+.bk-suggest .bk-playdate { border-color: var(--rust); color: var(--rust); font-weight: 600; }
+body.bk-talking .bk-suggest, body.bk-asleep .bk-suggest { display: none; }
+
+/* asleep: no AI connected yet. One calm card instead of a settings form. */
+.bk-wake { display: none; min-height: 420px; flex-direction: column; justify-content: center; align-items: center; padding: 44px 32px 36px; border: 1px solid var(--line); border-radius: 22px; background: linear-gradient(160deg, #fff 0%, #fbeee0 100%); text-align: center; box-shadow: 0 18px 40px -28px rgba(42, 33, 28, .35); }
+body.bk-asleep .bk-wake { display: flex; }
+body.bk-asleep #agent-app [data-ns-slot="header"], body.bk-asleep #agent-app .assistant-panels { display: none; }
+.bk-wake-words { margin: 0 auto; max-width: 460px; font-family: var(--serif); font-size: 28px; line-height: 1.25; font-weight: 600; }
+.bk-wake-note { margin: 12px auto 0; max-width: 460px; font-size: 14px; color: var(--ink2); }
+.bk-wake .bk-ways { justify-content: center; }
+.bk-own { margin-top: 16px; padding: 0; border: 0; background: none; color: var(--ink3); font: inherit; font-size: 13px; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; cursor: pointer; }
+
+/* the runtime's chat, dressed for Biscuit */
+#agent-app { --ns-primary: #9a3f1c; --ns-accent: #7f3315; --ns-border: #ecdfd3; --ns-msgbg: #fbf4ec; --ns-fg: #2a211c; --ns-muted: #6e5c50; --ns-user-bg: #f6e3d2; --ns-user-fg: #2a211c; display: flex; flex-direction: column; }
+#agent-app > .assistant-panels { order: 1; margin-top: 0; grid-template-columns: minmax(0, 1fr) 210px; }
+#agent-app > [data-ns-slot="header"] { order: 2; margin-top: 10px; font-size: 12px; }
+#agent-app > [data-ns-slot="settings"] { order: 3; margin-top: 12px; }
+#agent-app.ns-composed-app [data-ns-slot="chat"] { height: max(480px, min(68vh, 640px)); }
+#agent-app .ns-header { justify-content: flex-end; gap: 8px; padding: 0; border: 0; }
+#agent-app .ns-title, #agent-app .ns-breadcrumb { display: none; }
+#agent-app .ns-llmbadge, #agent-app .ns-devtoggle { font-size: 11.5px; font-weight: 500; }
+#agent-app .ns-action-status > summary { font-size: 12px; color: var(--ink3); }
+#agent-app .ns-chat { border-radius: 18px; box-shadow: 0 18px 40px -28px rgba(42, 33, 28, .35); }
+#agent-app .ns-msg { border-radius: 18px; padding: 10px 14px; line-height: 1.55; }
+#agent-app .ns-msg.user { border-bottom-right-radius: 6px; }
+#agent-app .ns-msg.bot { background: #fff; border: 1px solid var(--line); border-bottom-left-radius: 6px; font-size: 15.5px; }
+#agent-app .ns-msg.bot.ns-turn-status { border-style: dashed; color: var(--ink3); }
+/* the playdate note: labels keep to one line, the words read as sentences */
+#agent-app .ns-w-field { align-items: baseline; justify-content: flex-start; gap: 14px; }
+#agent-app .ns-w-fk { flex: 0 0 112px; }
+#agent-app .ns-w-fk + * { flex: 1; text-align: left; font-weight: 500; }
+body.bk-asleep #agent-app .ns-settings:not([open]) > summary { color: var(--ink3); font-size: 13px; }
+
+@media (max-width: 1020px) { #agent-app > .assistant-panels { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 860px) {
+  body.bk-home { padding: 0 16px 28px; }
+  .bk-room { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .bk-stage { position: static; }
+  .bk-fan { display: flex; gap: 12px; overflow-x: auto; margin: 4px -16px 14px; padding: 8px 16px 16px; scroll-snap-type: x proximity; }
+  .bk-fan .bk-card { flex: 0 0 128px; scroll-snap-align: center; }
+  .bk-hello { font-size: 30px; }
+  body.bk-talking .bk-fan, body.bk-talking .bk-sub, body.bk-talking .bk-friend, body.bk-talking .bk-stage .demo { display: none; }
+  .bk-open[open] { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; gap: 18px; padding: 22px; }
+  .bk-open .bk-card { width: 190px; }
+  .bk-open .bk-ways { justify-content: center; }
+  .bk-wake { min-height: 0; padding: 32px 20px 28px; }
+  .bk-wake-words { font-size: 24px; }
+}
+
+/* checks page */
 .foot { margin-top: 28px; font-size: 14px; color: #8a776a; }
 .foot a, .head a { color: #9a3f1c; }
 .checks { list-style: none; margin: 24px 0 12px; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
