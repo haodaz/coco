@@ -49,8 +49,8 @@ export class AssistantMount {
       const needsKey = !booted.engine.mockLLM
         && (!booted.engine.byokKey || booted.engine.byokKey === "demo");
       status.textContent = needsKey
-        ? "Assistant needs your AI provider key. Add it in AI model settings below."
-        : "Assistant connected to this page.";
+        ? ""
+        : "";
       if (!needsKey) {
         AssistantMount.greet();
       }
@@ -279,31 +279,203 @@ export class AssistantMount {
 
 // Boot only in a browser. Node tests import this file to check the dialog's words.
 /**
- * Lay out Biscuit's cards on the page.
+ * Biscuit on the page: its six cards, the wake card, and the first questions.
+ * All of it is decoration over the runtime's chat: if it fails, the chat still works.
  */
-function showCards() {
-  const list = document.querySelector("#cards");
-  for (const memory of BiscuitData.MEMORIES) {
-    const card = document.createElement("figure");
-    card.className = "card";
-    const img = document.createElement("img");
-    img.src = memory.image;
-    img.alt = memory.seen;
-    img.loading = "lazy";
-    const caption = document.createElement("figcaption");
-    const name = document.createElement("strong");
-    name.textContent = memory.card;
-    const kind = document.createElement("span");
-    kind.textContent = memory.kind;
-    const line = document.createElement("p");
-    line.textContent = `"${memory.line}"`;
-    caption.append(name, kind, line);
-    card.append(img, caption);
-    list.append(card);
+export class BiscuitStage {
+  /**
+   * The question this site exists for. It gets its own look among the first questions.
+   */
+  static PLAYDATE = "Would you and Coco get along on a playdate?";
+
+  static QUESTIONS = ["Who are you, Biscuit?", "What do you love to play?", BiscuitStage.PLAYDATE];
+
+  /**
+   * Lay out the cards, the first questions and the wake card, and follow the chat's state.
+   */
+  static start() {
+    const fan = document.querySelector("#cards");
+    BiscuitData.MEMORIES.forEach((memory) => {
+      const card = BiscuitStage.cardFace(memory, "button");
+      card.addEventListener("click", BiscuitStage.open.bind(null, memory));
+      fan.append(card);
+    });
+    const row = document.querySelector("#suggest");
+    for (const question of BiscuitStage.QUESTIONS) {
+      const button = Object.assign(document.createElement("button"), { type: "button", textContent: question });
+      if (question === BiscuitStage.PLAYDATE) {
+        button.className = "bk-playdate";
+      }
+      button.addEventListener("click", BiscuitStage.ask.bind(null, question));
+      row.append(button);
+    }
+    for (const button of document.querySelectorAll("#wake [data-wake]")) {
+      button.addEventListener("click", BiscuitStage.wake.bind(null, button.dataset.wake));
+    }
+    BiscuitStage.linkPartner();
+    new MutationObserver(BiscuitStage.follow).observe(document.querySelector("#agent-app"), { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+    BiscuitStage.follow();
+  }
+
+  /**
+   * One card as a collectible: the photo, its name on it, a warm rim, and a tilt toward the pointer.
+   *
+   * :param memory: One of BiscuitData.MEMORIES.
+   * :param tag: "button" for a card that opens, "div" for the opened card.
+   * :return: The card element.
+   */
+  static cardFace(memory, tag) {
+    const card = document.createElement(tag);
+    card.className = "bk-card";
+    if (tag === "button") {
+      card.type = "button";
+      card.setAttribute("aria-label", `${memory.card}, ${memory.kind}. Open this card.`);
+    }
+    const inner = Object.assign(document.createElement("span"), { className: "bk-card-in" });
+    const img = Object.assign(document.createElement("img"), { src: memory.image, alt: tag === "button" ? "" : memory.seen, draggable: false });
+    const text = Object.assign(document.createElement("span"), { className: "bk-card-text" });
+    text.append(Object.assign(document.createElement("b"), { textContent: memory.card }), Object.assign(document.createElement("small"), { textContent: memory.kind }));
+    inner.append(img, Object.assign(document.createElement("span"), { className: "bk-card-rim" }), text, Object.assign(document.createElement("span"), { className: "bk-card-glare" }));
+    card.append(inner);
+    card.addEventListener("pointermove", BiscuitStage.turn.bind(null, card));
+    card.addEventListener("pointerleave", BiscuitStage.rest.bind(null, card));
+    card.addEventListener("pointercancel", BiscuitStage.rest.bind(null, card));
+    return card;
+  }
+
+  /**
+   * Turn a card toward the pointer and move the light on it.
+   *
+   * :param card: The card element.
+   * :param event: The pointer event.
+   */
+  static turn(card, event) {
+    const box = card.getBoundingClientRect();
+    const x = Math.min(1, Math.max(0, (event.clientX - box.left) / box.width));
+    const y = Math.min(1, Math.max(0, (event.clientY - box.top) / box.height));
+    card.style.setProperty("--px", `${x * 100}%`);
+    card.style.setProperty("--py", `${y * 100}%`);
+    card.style.setProperty("--rx", `${((0.5 - y) * 18).toFixed(2)}deg`);
+    card.style.setProperty("--ry", `${((x - 0.5) * 22).toFixed(2)}deg`);
+    card.style.setProperty("--on", "1");
+  }
+
+  /**
+   * Let a card settle back when the pointer leaves it.
+   *
+   * :param card: The card element.
+   */
+  static rest(card) {
+    for (const name of ["--rx", "--ry", "--on"]) {
+      card.style.removeProperty(name);
+    }
+  }
+
+  /**
+   * Open one card large, with Biscuit's line, and a way to ask Biscuit about that moment.
+   *
+   * :param memory: One of BiscuitData.MEMORIES.
+   */
+  static open(memory) {
+    const dialog = document.querySelector("#open-card");
+    document.querySelector("#open-card-face").replaceChildren(BiscuitStage.cardFace(memory, "div"));
+    document.querySelector("#open-card-kind").textContent = memory.kind;
+    document.querySelector("#open-card-name").textContent = memory.card;
+    document.querySelector("#open-card-line").textContent = `\u201c${memory.line}\u201d`;
+    const asleep = document.body.classList.contains("bk-asleep");
+    const ask = document.querySelector("#open-card-ask");
+    ask.textContent = asleep ? "Wake Biscuit to ask" : "Ask Biscuit about this";
+    ask.onclick = () => {
+      dialog.close();
+      if (asleep) {
+        document.querySelector("#wake").scrollIntoView({ behavior: "smooth", block: "center" });
+      } else {
+        BiscuitStage.ask(`Tell me about ${memory.card}.`);
+      }
+    };
+    document.querySelector("#open-card-close").onclick = dialog.close.bind(dialog);
+    dialog.onclick = (event) => {
+      if (event.target === dialog) {
+        dialog.close(); // a click on the veil
+      }
+    };
+    dialog.showModal();
+  }
+
+  /**
+   * Send a question through the runtime's own composer.
+   *
+   * :param question: The question text.
+   */
+  static ask(question) {
+    const input = document.querySelector("#ns-input");
+    const send = document.querySelector("#agent-app .ns-send");
+    if (!input || !send) {
+      return;
+    }
+    input.value = question;
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    send.click();
+  }
+
+  /**
+   * A wake card button presses the runtime's own, so signing in and keys stay the runtime's work.
+   *
+   * :param way: The id of the runtime's button, or "own" to open the full settings.
+   */
+  static wake(way) {
+    if (way !== "own") {
+      document.getElementById(way)?.click();
+      return;
+    }
+    const settings = document.querySelector("#agent-app .ns-settings");
+    if (settings) {
+      settings.open = true;
+      settings.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
+  /**
+   * Point the "Coco's twin" link at the partner's own page, read from this site's published network.
+   */
+  static async linkPartner() {
+    try {
+      const network = await (await fetch(new URL("./biscuit.network.json", import.meta.url))).json();
+      const partner = Object.keys(network.link_labels || {})[0];
+      if (partner) {
+        document.querySelector("#partner-link").href = partner.replace(/\/[^/]+$/, "/chat");
+      }
+    } catch (error) {
+      console.warn("The partner link keeps its default", error);
+    }
+  }
+
+  /**
+   * Keep the page in step with the runtime: asleep without an AI, awake with one, talking after the first message.
+   */
+  static follow() {
+    const app = document.querySelector("#agent-app");
+    // The runtime's badge says "API key required" without a key. The same badge turns red for a
+    // provider error too, and then the chat must stay in sight with the error in it.
+    const asleep = /key required/i.test(app.querySelector(".ns-llmbadge.error")?.textContent || "");
+    document.body.classList.toggle("bk-asleep", asleep);
+    document.body.classList.toggle("bk-awake", !asleep && !!app.querySelector(".ns-llmbadge"));
+    document.body.classList.toggle("bk-talking", app.querySelectorAll("#ns-msgs .ns-msg.user").length > 0);
+    const settings = app.querySelector(".ns-settings");
+    if (asleep && settings && !BiscuitStage.tucked) {
+      BiscuitStage.tucked = true;
+      settings.open = false; // the wake card leads; the full settings stay one tap away
+    }
+    // the first questions belong in the room, just above the composer
+    const composer = app.querySelector(".ns-chat > .ns-inputbar");
+    const suggest = document.querySelector("#suggest");
+    if (composer && suggest && suggest.nextElementSibling !== composer) {
+      composer.before(suggest);
+    }
   }
 }
 
 if (typeof window !== "undefined") {
-  showCards();
+  BiscuitStage.start();
   await AssistantMount.start();
 }

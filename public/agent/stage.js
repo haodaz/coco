@@ -224,8 +224,9 @@ export class Stage {
       if (composer && suggest && suggest.nextElementSibling !== composer) {
         composer.before(suggest);
       }
-      // asleep: no AI connected yet (the runtime's own "API key required" badge)
-      const asleep = !!app.querySelector(".ns-llmbadge.error");
+      // asleep: no AI connected yet. The runtime's badge says "API key required"; the same badge turns
+      // red for a provider error too, and then the chat must stay in sight with the error in it.
+      const asleep = /key required/i.test(app.querySelector(".ns-llmbadge.error")?.textContent || "");
       document.body.classList.toggle("cv-asleep", asleep);
       document.body.classList.toggle("cv-awake", !asleep && !!app.querySelector(".ns-llmbadge"));
       const settings = app.querySelector(".ns-settings");
